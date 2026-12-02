@@ -15,3 +15,4 @@ export async function searchJournals(
   if (!res.ok) throw new Error(`Search failed: ${res.status}`);
   return res.json();
 }
+export type Journal = ApiJournal;
