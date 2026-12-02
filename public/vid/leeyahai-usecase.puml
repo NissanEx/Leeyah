@@ -1,0 +1,166 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BorderColor #555555
+  ArrowColor #444444
+}
+skinparam actor {
+  BorderColor #333333
+}
+skinparam package {
+  BorderColor #888888
+  BackgroundColor #FFFFFF
+}
+
+title USE CASE DIAGRAM LeeyahAI
+
+actor Guest
+actor "User / Peneliti" as User
+actor "Google OAuth" as GO
+actor "Crossref API" as CR
+actor "AI Service" as AI
+actor "Supabase" as SB
+actor "WebRTC" as RTC
+
+User -|> Guest
+
+rectangle "LeeyahAI" {
+
+  package "Autentikasi" {
+    usecase "UC01 Login Google" as UC01 #DAE8FC
+    usecase "UC02 Logout" as UC02 #DAE8FC
+    usecase "UC03 Kelola Profil" as UC03 #DAE8FC
+  }
+
+  package "Pencarian Jurnal" {
+    usecase "UC04 Cari Jurnal" as UC04 #D5E8D4
+    usecase "UC05 Filter Jurnal" as UC05 #D5E8D4
+    usecase "UC06 Lihat Detail Jurnal" as UC06 #D5E8D4
+    usecase "UC07 Simpan Referensi" as UC07 #D5E8D4
+    usecase "UC08 Buka PDF Eksternal" as UC08 #D5E8D4
+  }
+
+  package "Manajemen Catatan" {
+    usecase "UC09 Buat Catatan" as UC09 #FFF2CC
+    usecase "UC10 Edit Catatan" as UC10 #FFF2CC
+    usecase "UC11 Ganti Nama" as UC11 #FFF2CC
+    usecase "UC12 Hapus Catatan" as UC12 #FFF2CC
+    usecase "UC13 Cari Catatan" as UC13 #FFF2CC
+    usecase "UC14 Import File" as UC14 #FFF2CC
+    usecase "UC15 Export Word/PDF" as UC15 #FFF2CC
+  }
+
+  package "Graph & Visualisasi" {
+    usecase "UC16 Tambah Node" as UC16 #F8CECC
+    usecase "UC17 Drag Node" as UC17 #F8CECC
+    usecase "UC18 Hubungkan Catatan" as UC18 #F8CECC
+    usecase "UC19 Putuskan Koneksi" as UC19 #F8CECC
+    usecase "UC20 Lihat Koleksi Buku" as UC20 #F8CECC
+    usecase "UC21 Baca Fullscreen" as UC21 #F8CECC
+  }
+
+  package "Sosial & Kolaborasi" {
+    usecase "UC22 Cari Pengguna" as UC22 #E1D5E7
+    usecase "UC23 Kirim Request" as UC23 #E1D5E7
+    usecase "UC24 Terima/Tolak" as UC24 #E1D5E7
+    usecase "UC25 Chat Real-time" as UC25 #E1D5E7
+    usecase "UC26 Video Meeting" as UC26 #E1D5E7
+    usecase "UC27 Bagikan Catatan" as UC27 #E1D5E7
+    usecase "UC28 Kolaborasi Edit Live" as UC28 #E1D5E7
+  }
+
+  package "Ekstensi & AI" {
+    usecase "UC29 Aktifkan Ekstensi" as UC29 #FFE6CC
+    usecase "UC30 Cek Typo" as UC30 #FFE6CC
+    usecase "UC31 Cek Grammar" as UC31 #FFE6CC
+    usecase "UC32 Hapus Background" as UC32 #FFE6CC
+    usecase "UC33 Research Panel Auto" as UC33 #FFE6CC
+  }
+
+  package "Statistik" {
+    usecase "UC34 Kontributor Top" as UC34 #D0F0F0
+    usecase "UC35 Timeline Aktivitas" as UC35 #D0F0F0
+    usecase "UC36 Topik Riset" as UC36 #D0F0F0
+  }
+
+  package "Pengaturan" {
+    usecase "UC37 Ganti Tema" as UC37 #E6E6E6
+    usecase "UC38 Atur Notifikasi" as UC38 #E6E6E6
+    usecase "UC39 Hubungkan Akun Sosial" as UC39 #E6E6E6
+    usecase "UC40 Preferensi Dokumen" as UC40 #E6E6E6
+  }
+}
+
+' ===== Aktor ke use case induk =====
+Guest --> UC01
+Guest --> UC04
+User --> UC02
+User --> UC03
+User --> UC06
+User --> UC09
+User --> UC10
+User --> UC13
+User --> UC16
+User --> UC22
+User --> UC23
+User --> UC25
+User --> UC26
+User --> UC27
+User --> UC29
+User --> UC34
+User --> UC37
+
+' ===== Sistem eksternal (asosiasi) =====
+UC01 -- GO
+UC04 -- CR
+UC06 -- CR
+UC09 -- SB
+UC10 -- SB
+UC23 -- SB
+UC25 -- SB
+UC27 -- SB
+UC28 -- SB
+UC26 -- RTC
+UC30 -- AI
+UC31 -- AI
+UC32 -- AI
+UC33 -- AI
+UC33 -- CR
+
+' ===== Extend (dari use case tambahan ke induk) =====
+UC05 .> UC04 : <<extend>>
+UC07 .> UC06 : <<extend>>
+UC08 .> UC06 : <<extend>>
+UC11 .> UC10 : <<extend>>
+UC12 .> UC10 : <<extend>>
+UC14 .> UC10 : <<extend>>
+UC15 .> UC10 : <<extend>>
+UC17 .> UC16 : <<extend>>
+UC18 .> UC16 : <<extend>>
+UC19 .> UC18 : <<extend>>
+UC20 .> UC18 : <<extend>>
+UC21 .> UC20 : <<extend>>
+UC24 .> UC23 : <<extend>>
+UC28 .> UC25 : <<extend>>
+UC35 .> UC34 : <<extend>>
+UC36 .> UC34 : <<extend>>
+UC38 .> UC37 : <<extend>>
+UC39 .> UC37 : <<extend>>
+UC40 .> UC37 : <<extend>>
+
+legend bottom
+  | Warna | Modul |
+  |<#DAE8FC>| Autentikasi |
+  |<#D5E8D4>| Pencarian Jurnal |
+  |<#FFF2CC>| Manajemen Catatan |
+  |<#F8CECC>| Graph & Visualisasi |
+  |<#E1D5E7>| Sosial & Kolaborasi |
+  |<#FFE6CC>| Ekstensi & AI |
+  |<#D0F0F0>| Statistik |
+  |<#E6E6E6>| Pengaturan |
+endlegend
+@enduml

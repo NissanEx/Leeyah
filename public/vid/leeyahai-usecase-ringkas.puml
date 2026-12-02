@@ -1,0 +1,97 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BorderColor #555555
+  ArrowColor #444444
+}
+skinparam package {
+  BorderColor #888888
+  BackgroundColor #FFFFFF
+}
+
+title USE CASE DIAGRAM LeeyahAI
+
+actor Guest
+actor "User / Peneliti" as User
+actor "Google OAuth" as GO
+actor "Crossref API" as CR
+actor "AI Service" as AI
+actor "Supabase" as SB
+
+User -|> Guest
+
+rectangle "LeeyahAI" {
+
+  package "Autentikasi" {
+    usecase "1. Login Google" as UC1 #DAE8FC
+  }
+
+  package "Pencarian Jurnal" {
+    usecase "2. Cari Jurnal" as UC2 #D5E8D4
+    usecase "3. Filter Jurnal" as UC3 #D5E8D4
+    usecase "4. Lihat Detail Jurnal" as UC4 #D5E8D4
+    usecase "5. Simpan Referensi" as UC5 #D5E8D4
+  }
+
+  package "Catatan & Graph" {
+    usecase "6. Kelola Catatan" as UC6 #FFF2CC
+    usecase "7. Import / Export File" as UC7 #FFF2CC
+    usecase "8. Kelola Graph Catatan" as UC8 #F8CECC
+  }
+
+  package "Sosial & Kolaborasi" {
+    usecase "9. Kelola Koneksi Pengguna" as UC9 #E1D5E7
+    usecase "10. Chat Real-time" as UC10 #E1D5E7
+    usecase "11. Kolaborasi Edit Live" as UC11 #E1D5E7
+  }
+
+  package "Ekstensi & Lainnya" {
+    usecase "12. Gunakan Ekstensi AI" as UC12 #FFE6CC
+    usecase "13. Lihat Statistik" as UC13 #D0F0F0
+    usecase "14. Atur Pengaturan" as UC14 #E6E6E6
+  }
+}
+
+' Aktor ke use case
+Guest --> UC1
+Guest --> UC2
+User --> UC4
+User --> UC6
+User --> UC8
+User --> UC9
+User --> UC10
+User --> UC12
+User --> UC13
+User --> UC14
+
+' Sistem eksternal
+UC1 -- GO
+UC2 -- CR
+UC4 -- CR
+UC6 -- SB
+UC9 -- SB
+UC10 -- SB
+UC12 -- AI
+
+' Extend
+UC3 .> UC2 : <<extend>>
+UC5 .> UC4 : <<extend>>
+UC7 .> UC6 : <<extend>>
+UC11 .> UC10 : <<extend>>
+
+legend bottom
+  | Warna | Modul |
+  |<#DAE8FC>| Autentikasi |
+  |<#D5E8D4>| Pencarian Jurnal |
+  |<#FFF2CC>| Manajemen Catatan |
+  |<#F8CECC>| Graph |
+  |<#E1D5E7>| Sosial & Kolaborasi |
+  |<#FFE6CC>| Ekstensi AI |
+  |<#D0F0F0>| Statistik |
+  |<#E6E6E6>| Pengaturan |
+endlegend
+@enduml
