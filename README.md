@@ -4,6 +4,8 @@
 
 **Cari jurnal · Tulis catatan · Hubungkan ide · Kerjakan bersama**
 
+### 🌐 [Akses Leeyah AI → leeyah.my.id](https://leeyah.my.id)
+
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-000?style=flat-square&logo=typescript)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-000?style=flat-square&logo=tailwindcss)
@@ -48,7 +50,7 @@ flowchart LR
 ## ◼ Mulai
 
 ```bash
-git clone <URL-repo> leeyah
+git clone https://github.com/NissanEx/Leeyah.git leeyah
 cd leeyah
 npm install
 npm run dev
@@ -62,7 +64,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 # tambahkan API key untuk asisten chat
 ```
 
-Buka [http://localhost:3000](http://localhost:3000).
+Buka [http://localhost:3000](http://localhost:3000), atau langsung pakai versi online di [leeyah.my.id](https://leeyah.my.id).
 
 ## ◼ Teknologi
 
