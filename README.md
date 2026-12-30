@@ -1,5 +1,7 @@
 <div align="center">
 
+# SISTEM PENCARIAN LITERATUR JURNAL TERINTEGRASI / LEEYAH
+
 <img src="assets/banner.svg" alt="Leeyah AI" width="100%">
 
 **Cari jurnal · Tulis catatan · Hubungkan ide · Kerjakan bersama**
@@ -11,7 +13,7 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-000?style=flat-square&logo=tailwindcss)
 ![Supabase](https://img.shields.io/badge/Supabase-000?style=flat-square&logo=supabase)
 
-[Tentang](#-tentang) · [Fitur](#-fitur) · [Alur](#-alur-riset) · [Mulai](#-mulai) · [Teknologi](#-teknologi)
+[Tentang](#-tentang) · [Fitur](#-fitur) · [Alur](#-alur-riset) · [Mulai](#-mulai) · [Teknologi](#-teknologi) · [Tim](#-kelompok-4)
 
 </div>
 
@@ -79,8 +81,19 @@ Buka [http://localhost:3000](http://localhost:3000), atau langsung pakai versi o
 
 ---
 
+## ◼ Kelompok 4
+
+| No | Nama | NPM |
+|:-:|---|---|
+| 1 | Sandy Wiraabdy Pelong | 202343500591 |
+| 2 | Garin Noval Arifki | 202343500600 |
+| 3 | Ikhsan Nur Ramadann | 202343500617 |
+| 4 | Daffa Firzatullah | 202343500592 |
+
+---
+
 <div align="center">
 
-Dibuat oleh **San** ([@NissanEx](https://github.com/NissanEx))
+Dibuat oleh **Kelompok 4** · Repo: [@NissanEx](https://github.com/NissanEx)
 
 </div>
